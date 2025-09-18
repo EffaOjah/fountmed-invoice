@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset='utf-8'>
+  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+  <title>Create Invoice</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link href="css/font-awesome.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a207e207d8.js" crossorigin="anonymous"></script>
+
+
+  <style>
+    .container>h1 {
+      font-family: cursive;
+      font-weight: bold;
+    }
+
+    .card {
+      margin: auto;
+    }
+
+    form button {
+      font-size: 20px !important;
+    }
+
+    /* :: Alert */
+    .alert {
+      padding: 0.625rem 0.75rem;
+      font-size: 14px;
+      border-radius: 0.25rem;
+    }
+
+    .alert-dismissible .btn-close {
+      font-size: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Alert -->
+  <div
+    class="alert  alert-dismissible fade <%= locals.messageStyle %> custom-toast-1 toast-<%= locals.messageColor %> home-page-toast"
+    role="alert" data-bs-delay="7000" data-bs-autohide="true">
+    <div class="">
+      <small class="d-block">
+        <%= locals.message %>
+      </small>
+    </div>
+    <button class="btn btn-close btn-close-white" data-bs-dismiss="alert"></button>
+    <span class="toast-autohide-animation" style="animation-duration: 7000ms;"></span>
+  </div>
+
+
+  <div class="container text-center  mt-5">
+    <img src="images/fountmedlogo.png" alt="logo" width="100px" class="img-responsive">
+    <h1 class="text-body mt-2">Create Invoice or <a href="/all-invoices"><ins>View All Invoices</ins></a></h1>
+
+    <div class="card shadow mt-5 col-md-8 bg-light">
+      <div class="card-body">
+        <form action="/preview-invoice" method="post">
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <span class="btn form-control bg-primary text-white mb-3"
+                  style="background-color: white; border: solid 1px rgb(218, 208, 208);" data-bs-toggle="modal"
+                  data-bs-target="#exampleModal">New Customer &plus;</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-floating mb-2">
+                <!-- <label for="firstname">Bank</label> -->
+                <select class="form-select" id="doctors" placeholder="doctors" type="text" name="doctor" required="">
+                  <% for( let i=0; i < doctors.length; i++ ) { %>
+                    <option value="<%= doctors[i].id %>">
+                      <%= doctors[i].name %>
+                    </option>
+                    <% } %>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating mb-2">
+                <!-- <label for="firstname">Bank</label> -->
+                <select class="form-select" id="patients" placeholder="patients" type="text" name="customer"
+                  required="">
+                  <option value="">Select Customer</option>
+                  <% for( let i=0; i < patients.length; i++ ) { %>
+                    <option value="<%= patients[i].patient_id %>">
+                      <%= patients[i].name %>
+                    </option>
+                    <% } %>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <textarea name="services" cols="30" rows="5" class="form-control"></textarea>
+                <label>Service(s)</label>
+              </div>
+            </div>
+          </div>
+
+          <br>
+
+          <div class="row">
+
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="price" type="number" placeholder="price" name="price">
+                <label>Price(₦)</label>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="discount" type="number" placeholder="discount" name="takeOutAmount"
+                  value="0">
+                <label>Amount to take out(₦)</label>
+              </div>
+            </div>
+          </div>
+          <br>
+
+          <!-- Beginning of payment information section -->
+          <h5 class="text-start">Payment information</h5>
+          <h6 class="text-start text-warning">
+            <i class="fa-solid fa-circle-exclamation" style="color: #FFD43B;"></i>
+            Only insert account details if payment method is "Transfer"
+          </h6>
+          <hr>
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="account_number" type="number" placeholder="account number"
+                  name="accountNumber">
+                <label>Account Number <span class="small text-secondary">(Optional)</span></label>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="account_name" type="text" placeholder="account name" name="accountName">
+                <label>Account Name <span class="small text-secondary">(Optional)</span></label>
+              </div>
+            </div>
+          </div>
+          <br>
+
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-floating mb-2">
+                <!-- <label for="firstname">Bank</label> -->
+                <select class="form-select" id="bank" placeholder="bank" type="text" name="bank">
+                  <option value="">Select Bank <span class="small text-secondary">(Optional)</span></option>
+                  <option value="MoMO MTN">MoMO MTN</option>
+                  <option value="VodaFone Ghana">VodaFone Ghana</option>
+                  <option value="Kuda MFB">Kuda MFB</option>
+                  <option value="UBA">UBA</option>
+                  <option value="Access Bank">Access Bank</option>
+                  <option value="Access Mobile">Access Mobile</option>
+                  <option value="Access Mobile">Access Mobile</option>
+                  <option value="Paycom (Opay)">Paycom (Opay)</option>
+                  <option value="Palmpay">Palmpay</option>
+                  <option value="Stanbic IBTC">Stanbic IBTC</option>
+                  <option value="Paga">Paga</option>
+                  <option value="Polaris Bank">Polaris Bank</option>
+                  <option value="Service">9 Payment Service</option>
+                  <option value="Gomoney">Gomoney</option>
+                  <option value="GTB">GTB</option>
+                  <option value="Wema Bank">Wema Bank</option>
+                  <option value="Zenith Bank">Zenith Bank</option>
+                  <option value="Sterling Bank">Sterling Bank</option>
+                  <option value="First bank">First bank</option>
+                  <option value="Fidelity bank">Fidelity bank</option>
+                  <option value="FCMB">FCMB</option>
+                  <option value="MOMO PSB">MOMO PSB</option>
+                  <option value="VFD Micro Finance Bank">VFD Micro Finance Bank</option>
+                  <option value="Union Bank PLC">Union Bank PLC</option>
+                  <option value="Unity Bank PLC">Unity Bank PLC</option>
+                  <option value="Suntrust Bank">Suntrust Bank</option>
+                  <option value="Standard Chaterted bank PLC">Standard Chaterted bank PLC</option>
+                  <option value="Jaiz Bank">Jaiz Bank</option>
+                  <option value="Keystone Bank">Keystone Bank</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <br>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating mb-2">
+                <!-- <label for="firstname">Bank</label> -->
+                <select class="form-select" id="method" placeholder="payment method" type="text" name="paymentMethod"
+                  required="">
+                  <option value="">Payment method</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Transfer">Transfer</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="dueDate" type="date" placeholder="payment due date"
+                  name="paymentDueDate">
+                <label>Payment due date</label>
+              </div>
+            </div>
+          </div>
+
+          <br>
+
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="deposit" type="number" placeholder="deposit amount" name="deposit">
+                <label>Deposit(₦)</label>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <div class="form-floating">
+                <input class="form-control" id="balance" type="number" placeholder="balance" name="balance">
+                <label>Balance(₦)</label>
+              </div>
+            </div>
+          </div>
+          <br>
+          <button class="btn btn-primary form-control p-2">Proceed</button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+  <br>
+  <script src="bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+
+
+  <!-- Modal to create a new user -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <form action="/create-user" method="post">
+      <input type="hidden" name="userId">
+      <input type="hidden" name="username">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Create new user</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <div class="row">
+                <div class="col-md-6 mb-2">
+                  <div class="form-floating">
+                    <input class="form-control" id="name" type="text" placeholder="full name" name="name">
+                    <label>Name</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <div class="form-floating">
+                    <input class="form-control" id="phoneNo" type="number" placeholder="phone number"
+                      name="phoneNumber">
+                    <label>Phone Number<label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-2">
+                  <div class="form-floating">
+                    <input class="form-control" id="email" type="email" placeholder="email" name="email">
+                    <label>Email</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <div class="form-floating">
+                    <input class="form-control" id="address" type="text" placeholder="address" name="address">
+                    <label>Address<label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-12 mb-2">
+                  <div class="form-floating">
+                    <input class="form-control" id="city" type="text" placeholder="city" name="city">
+                    <label>City<label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-success">Add Customer</button>
+            </div>
+          </div>
+        </div>
+    </form>
+  </div>
+
+  <script src="js/script2.js"></script>
+
+  <script>
+    const priceEl = document.getElementById('price');
+    const discountEl = document.getElementById('discount');
+    const amountDueEl = document.getElementById('amountDue');
+
+    console.log(priceEl, discountEl, amountDueEl);
+
+    priceEl.addEventListener()
+  </script>
+</body>
+
+</html>

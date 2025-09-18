@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Management</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f5f7fa);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .title {
+            text-align: center;
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #fff;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .editable {
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            padding: 5px 10px;
+            width: 120px;
+            text-align: right;
+            background: #f8f9fa;
+            font-weight: 500;
+        }
+
+        .edit-btn {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: linear-gradient(45deg, #0056b3, #003d80);
+        }
+
+        .form-group {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+
+        .add-btn {
+            background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .delete-btn {
+            background: linear-gradient(45deg, #a72828, #882121);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(45deg, #218838, #1e7e34);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="/images/fountmedlogo.png" alt="logo" width="100px" class="img-responsive d-block m-auto">
+        <br>
+        <h2 class="title">Service Management</h2>
+
+        <!-- Add New Service Form -->
+        <!-- <form class="form-group" action="/add-service" method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="service" class="form-control" id="newServiceName"
+                        placeholder="Service Name" required>
+                </div>
+                <div class="col-md-4">
+                    <select name="bank" class="form-select" id="newServiceBank" required>
+                        <option value="">Select bank...</option>
+                        <option value="1">ZENITH BANK PLC - FOUNTMED HEALTHCARE SERVICES</option>
+                        <option value="2">GTB - FOUNTMED HEALTHCARE SERVICES</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="add-btn w-100">Add Service</button>
+                </div>
+            </div>
+        </form> -->
+
+        <br>
+        <!-- Services List -->
+        <div id="servicesList">
+            <% if (!services) { %>
+                <h2 class="text-center">No services available</h2>
+                <% } else { %>
+                    <% services.forEach((service, index)=> { %>
+                        <div class="service-item">
+                            <span class="fw-bold text-primary">
+                                <%= service.service_name %>
+                            </span>
+                        </div>
+                        <% }) %>
+                            <% } %>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+    <script>
+        document.querySelectorAll('.edit-btn').forEach(button => {
+            button.addEventListener('click', async function () {
+                const priceSpan = this.parentElement.previousElementSibling;
+
+                const newPrice = priceSpan.textContent;
+                const serviceId = Number(priceSpan.dataset.service_id);
+
+                console.log(priceSpan, serviceId);
+
+
+                if (!isNaN(parseFloat(newPrice.replace('$', ''))) && newPrice >= 0) {
+
+                    const response = await fetch('/edit-service', {
+                        method: 'POST',
+                        body: JSON.stringify({ serviceId, price: newPrice }),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        alert('Price updated successfully');
+                        priceSpan.textContent = newPrice;
+                    } else {
+                        alert('An error occured');
+                    }
+                } else {
+                    alert('Please enter a valid number for the price.');
+                    priceSpan.textContent = priceSpan.dataset.originalPrice || priceSpan.textContent;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

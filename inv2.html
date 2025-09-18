@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Template</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .invoice-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-bar {
+      height: 15px;
+      background-color: #1a3c34;
+    }
+
+    .invoice-content {
+      padding: 40px;
+    }
+
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+
+    .invoice-title {
+      font-size: 36px;
+      font-weight: normal;
+      color: #888;
+      letter-spacing: 2px;
+    }
+
+    .logo-section {
+      text-align: right;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      background-color: #666;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      margin-left: auto;
+    }
+
+    .date-section {
+      display: inline-block;
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    .date-label,
+    .invoice-no-label {
+      font-size: 11px;
+      color: #666;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .date-value,
+    .invoice-no-value {
+      border: 1px solid #ccc;
+      padding: 8px;
+      font-size: 12px;
+      width: 150px;
+      text-align: center;
+    }
+
+    .company-info {
+      font-size: 12px;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .company-info div {
+      margin-bottom: 2px;
+    }
+
+    .payment-terms {
+      font-size: 10px;
+      color: #888;
+      font-style: italic;
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .billing-section {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .bill-to,
+    .project-details {
+      flex: 1;
+    }
+
+    .project-details {
+      margin-left: 100px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    .billing-info,
+    .project-info {
+      font-size: 12px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .billing-info div,
+    .project-info div {
+      margin-bottom: 3px;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    .items-table th {
+      background-color: #1a3c34;
+      color: white;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .items-table td {
+      border: 1px solid #ddd;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 11px;
+      min-height: 25px;
+    }
+
+    .items-table .serial-col {
+      width: 10%;
+    }
+
+    .items-table .description-col {
+      text-align: left;
+      width: 40%;
+    }
+
+    .items-table .hours-col {
+      width: 15%;
+    }
+
+    .items-table .rate-col {
+      width: 15%;
+    }
+
+    .items-table .total-col {
+      width: 15%;
+    }
+
+    .items-table .total-col {
+      text-align: right;
+      padding-right: 15px;
+    }
+
+    .remarks-section {
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .remarks-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .totals-section {
+      margin-top: 30px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    .total-label {
+      width: 150px;
+      text-align: right;
+      font-weight: bold;
+      color: #333;
+      padding-right: 20px;
+    }
+
+    .total-value {
+      width: 80px;
+      text-align: right;
+      padding: 5px 15px 5px 8px;
+    }
+
+    .balance-due {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 3px solid #333;
+      border-bottom: 3px solid #333;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 14px;
+      font-weight: bold;
+      padding-bottom: 15px;
+    }
+
+    .balance-due .label {
+      padding-right: 20px;
+    }
+
+    .balance-due .amount {
+      width: 80px;
+      text-align: right;
+      padding-right: 15px;
+    }
+
+    .footer-bar {
+      height: 15px;
+      background-color: #1a3c34;
+      margin-top: 40px;
+    }
+
+    .download-btn {
+      display: block;
+      width: 200px;
+      margin: 20px auto;
+      padding: 10px;
+      background: #1a3c34;
+      color: #fff;
+      text-align: center;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .download-btn:hover {
+      background: #2a5ca5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="invoice-container">
+    <div class="header-bar"></div>
+
+    <div class="invoice-content">
+      <div class="invoice-header">
+        <div>
+          <h1 class="invoice-title">INVOICE</h1>
+          <div class="company-info">
+            <div>&lt;Your Company Name&gt;</div>
+            <div>&lt;123 Street Address&gt;</div>
+            <div>&lt;City, State, Zip/Post Code&gt;</div>
+            <div>&lt;Phone Number&gt;</div>
+            <div>&lt;Email Address&gt;</div>
+          </div>
+        </div>
+
+        <div class="logo-section">
+          <div class="logo">LOGO</div>
+          <div class="date-section">
+            <div class="date-label">DATE</div>
+            <div class="date-value"></div>
+          </div>
+          <br>
+          <div class="date-section">
+            <div class="invoice-no-label">INVOICE NO.</div>
+            <div class="invoice-no-value"></div>
+          </div>
+          <div class="payment-terms">&lt;Payment terms (due on receipt, due in X days)&gt;</div>
+        </div>
+      </div>
+
+      <div class="billing-section">
+        <div class="bill-to">
+          <div class="section-title">BILL TO</div>
+          <div class="billing-info">
+            <div>&lt;Contact Name&gt;</div>
+            <div>&lt;Client Company Name&gt;</div>
+            <div>&lt;Address&gt;</div>
+            <div>&lt;Phone&gt;</div>
+            <div>&lt;Email&gt;</div>
+          </div>
+        </div>
+
+        <div class="project-details">
+          <div class="section-title">PROJECT DETAILS</div>
+          <div class="project-info">
+            <div>&lt;Project Name&gt;</div>
+            <div>&lt;Project Description&gt;</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th class="serial-col">S/N</th>
+            <th class="description-col">DESCRIPTION</th>
+            <th class="hours-col">COST</th>
+            <!-- <th class="rate-col">RATE</th> -->
+            <th class="total-col">TOTAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="description-col"></td>
+            <td>0.00</td>
+            <!-- <td></td> -->
+            <td>0.00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="remarks-section">
+        <div class="remarks-title">Remarks / Payment Instructions:</div>
+      </div>
+
+      <div class="totals-section">
+        <div class="total-row">
+          <div class="total-label">SUBTOTAL :</div>
+          <div class="total-value">0.00</div>
+        </div>
+        <div class="total-row">
+          <div class="total-label">DISCOUNT</div>
+          <div class="total-value">0.00</div>
+        </div>
+        <!-- <div class="total-row">
+          <div class="total-label">SUBTOTAL LESS DISCOUNT</div>
+          <div class="total-value">0.00</div>
+        </div> -->
+        <div class="total-row">
+          <div class="total-label">TAX RATE</div>
+          <div class="total-value">0.00%</div>
+        </div>
+        <div class="total-row">
+          <div class="total-label">TOTAL TAX</div>
+          <div class="total-value">0.00</div>
+        </div>
+      </div>
+
+      <div class="balance-due">
+        <div class="label">Balance Due</div>
+        <div class="amount">$ -</div>
+      </div>
+    </div>
+
+    <a href="#" class="download-btn" onclick="downloadPDF()">Download as PDF</a>
+
+    <div class="footer-bar"></div>
+  </div>
+
+  <script>
+    function printInvoice() {
+      // Store original title
+      const originalTitle = document.title;
+
+      // Set a descriptive title for the PDF
+      const invoiceNo = document.querySelector('.invoice-no-value').textContent || 'Invoice';
+      const companyName = document.querySelector('.company-info div').textContent.replace(/[<>]/g, '') || 'Company';
+      document.title = `${companyName} - ${invoiceNo}`;
+
+      // Print the document
+      window.print();
+
+      // Restore original title after printing
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 1000);
+    }
+
+    // Optional: Add keyboard shortcut (Ctrl+P) to print
+    document.addEventListener('keydown', function (event) {
+      if (event.ctrlKey && event.key === 'p') {
+        event.preventDefault();
+        printInvoice();
+      }
+    });
+
+    // Optional: Auto-populate current date when page loads
+    document.addEventListener('DOMContentLoaded', function () {
+      const dateField = document.querySelector('.date-value');
+      if (dateField && !dateField.textContent.trim()) {
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        });
+        dateField.textContent = formattedDate;
+      }
+    });
+  </script>
+</body>
+
+</html>

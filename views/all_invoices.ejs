@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.84.0">
+    <title>Offcanvas navbar template · Bootstrap v5.0</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.0/examples/offcanvas-navbar/">
+
+    
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+
+    
+    <!-- Custom styles for this template -->
+    <link href="offcanvas.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    
+<main class="container mt-5">
+    <img src="images/fountmedlogo.png" alt="logo" width="100px" class="img-responsive text-center">
+    <div class="my-3 p-3 bg-body rounded shadow-sm">
+    <h6 class="border-bottom pb-2 mb-0">All Invoices</h6>
+    <% for( let i = 0; i < data.length; i++ ) { %>
+        <div class="d-flex text-muted pt-3">
+            <img src="images/Accounting Logo Icons Png.jpg" alt="icon" width="50px">
+      
+            <div class="pb-3 mb-0 small lh-sm border-bottom w-100">
+              <div class="d-flex justify-content-between">
+                <strong class="text-gray-dark"><%= data[i].service %></strong>
+                <form action="/display-invoice" method="post">
+                    
+                    <input type="hidden" name="paymentDueDate" value="<%= data[i].due_date %>">
+                    <input type="hidden" name="services" value="<%= data[i].service %>">
+                    <input type="hidden" name="price" value="<%= data[i].amount %>">
+                    <input type="hidden" name="paymentMethod" value="<%= data[i].payment_method %>">
+                    <input type="hidden" name="accountNumber" value="<%= data[i].account_number %>">
+                    <input type="hidden" name="accountName" value="<%= data[i].account_name %>">
+                    <input type="hidden" name="bank" value="<%= data[i].bank %>">
+                    <input type="hidden" name="takeOutAmount" value="<%= data[i].takeout_amount %>">
+                    <input type="hidden" name="discount" value="<%= data[i].discount %>">
+                    <input type="hidden" name="discountAmount" value="<%= data[i].discount_amount %>">
+                    <input type="hidden" name="deposit" value="<%= data[i].deposit %>">
+                    <input type="hidden" name="balance" value="<%= data[i].balance %>">
+                    <input type="hidden" name="doctor" value="<%= data[i].doctor_id %>">
+                    <input type="hidden" name="customer" value="<%= data[i].customer_id %>">
+                    <input type="hidden" name="customerName" value="<%= names[i].name %>">
+                    <input type="hidden" name="customerNumber" value="<%= names[i].phone_no %>">
+                
+    <button class="btn btn-success btn" onclick="post()"><i class="fa-regular fa-square-check"></i> view</button>
+    </form>
+                <a href="#"><%= data[i].issue_date %></a>
+              </div>
+              <span class="d-block">@<%= names[i].name %></span>
+            </div>
+          </div>
+    <% } %>
+    <small class="d-block text-end mt-3">
+      <a href="#">All suggestions</a>
+    </small>
+  </div>
+</main>
+
+
+    <script src="bootstrap-5.0.2-dist/css/bootstrap.bundle.min.js"></script>
+
+      <script src="js/offcanvas.js"></script>
+  </body>
+</html>

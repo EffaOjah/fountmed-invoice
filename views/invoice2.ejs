@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)https://i.bookipi.com/whHK3sGr -->
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!-- Required meta tags -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="css/css2.css" rel="stylesheet">
+  <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https://*; child-src 'none';"> -->
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css"
+    integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+  <link href="css/font-awesome.min.css" rel="stylesheet">
+
+  <title>
+    Invoice
+  </title>
+
+  <style>
+    @media print {
+
+      .noprint,
+      .noprint * {
+        display: none !important;
+      }
+
+      .print {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        visibility: visible !important;
+      }
+
+      .hide-print {
+        height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+    }
+
+    .rounded-lg {
+      border-radius: 1rem;
+    }
+
+    .nav-pills .nav-link {
+      color: #555;
+    }
+
+    .nav-pills .nav-link.active {
+      color: #fff;
+    }
+
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .payment-button {
+      text-transform: uppercase;
+      font-weight: bold !important;
+      font-size: 12px;
+    }
+
+    .payment-info-container {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 5px;
+      margin-right: 5px;
+      margin-top: 2px;
+    }
+
+    .payment-info-label {
+      vertical-align: middle;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1;
+      color: #7b7b7b;
+      line-height: 1.1;
+    }
+
+    .payment-info-amount {
+      color: #294867;
+      font-weight: 700;
+    }
+
+    .cc-payment-button {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .cc-payment-surcharge {
+      color: #686868;
+      font-size: 11px;
+      vertical-align: baseline;
+      margin-top: 3px;
+    }
+
+    .card-image {
+      width: 45px;
+    }
+
+    .card-images {
+      margin-bottom: 20px;
+      margin-top: 16px;
+    }
+
+    .bookipay-logo-small {
+      height: 18px;
+      margin-left: 1px;
+    }
+
+    .power-by-container {
+      color: #999;
+      font-size: 14px;
+    }
+
+    .checkout-total {
+      background: #F4F9FF;
+      font-size: 13px;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      color: rgba(26, 26, 26, 0.7);
+    }
+
+    .checkout-total .row {
+      margin-bottom: 5px;
+    }
+
+    .checkout-total hr {
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cc-iframe {
+      /*height: 547px;*/
+      min-height: 400px;
+      width: 100%;
+      border: 0;
+      flex-grow: 1;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .scrollToBottomBtn {
+      background-color: #2563EB;
+      border: none;
+      border-radius: 8px;
+      color: #ECF0FF;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 52px;
+      width: 300px;
+
+      /* place it at the bottom right corner */
+      position: fixed;
+      bottom: 50px;
+      left: 50%;
+      /* keep it at the top of everything else */
+      z-index: 100;
+      /* hide with opacity */
+      opacity: 0;
+      /* also add a translate effect */
+      transform: translate(-50%, 100px);
+      /* and a transition */
+      transition: all .5s ease
+    }
+
+    .showBtn {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    .bookipay-container-1 {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .bookipay-container-2 {
+      width: 100%;
+      padding: 8px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .bookipay-label-2 {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 17px;
+
+      display: flex;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      margin-top: 14px;
+      color: #64748B;
+    }
+
+    .bookipay-label-4 {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 17px;
+
+      display: flex;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      margin-top: 14px;
+      color: var(--default-gray-400, #9CA3AF);
+    }
+
+    .bookipay-button-1 {
+      gap: 10px;
+      isolation: isolate;
+      text-align: center;
+
+      height: 47px;
+      color: #ffffff !important;
+      background: #371BB1 !important;
+      border-radius: 8px;
+    }
+
+    .bookipay-label-3 {
+      color: #0F172A;
+      font-size: 36px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 34px;
+      letter-spacing: -0.36px;
+      width: 100%;
+      margin-top: 60px;
+      text-align: left;
+    }
+
+    .bookipay-amount-box {
+      margin-top: 60px;
+      border-radius: 4px;
+      border: 1px solid var(--grey-30, #E2E8F0);
+      background: var(--grey-10-disabled, #F6F8FA);
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bookipay-amount-label {
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .bookipay-amount-text {
+      color: #000;
+      text-align: center;
+      font-size: 24px;
+      /*font-style: normal;*/
+      font-weight: 700;
+      line-height: 34px;
+      /* 141.667% */
+      letter-spacing: -0.24px;
+    }
+
+    @media screen and (max-width: 992px) {
+      .scrollToBottomBtn {
+        left: 50%;
+      }
+    }
+
+    #signature_link {
+      position: relative;
+    }
+
+    #signature_link a {
+      display: flex;
+      width: 100%;
+      height: 80px;
+      padding: 8px 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--blue-blue-600, #2563EB);
+      background: var(--blue-100, #E1EFFE);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+      color: var(--blue-blue-600, #2563EB);
+      font-size: 18px;
+      margin: 0 auto;
+      margin-top: 0;
+      max-width: 300px;
+    }
+
+    #signature_floater_container {
+      position: absolute;
+      top: -60px;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    #signature_floater {
+      background-color: rgb(255, 224, 62);
+      border-radius: 4px;
+      border-color: rgb(229, 231, 235);
+      box-sizing: border-box;
+      display: block;
+      font-size: 14px;
+      height: 41px;
+      line-height: 20px;
+      text-align: center;
+      width: 81px;
+      margin: auto;
+      position: absolute;
+      transform: translate(-50%, 0%);
+      left: 50%;
+      top: 40px;
+      animation: bounce 1s ease infinite;
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: translate(-50%, 0%);
+      }
+
+      50% {
+        transform: translate(-50%, -20%);
+      }
+
+      100% {
+        transform: translate(-50%, 0);
+      }
+    }
+
+    #signature_floater::before {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translate(-50%);
+      border-width: 10px;
+      border-style: solid;
+      border-color: #ffe03e transparent transparent transparent;
+    }
+
+    #signature_floater span {
+      line-height: 2.5rem;
+      font-weight: bold;
+    }
+
+    .scrollToBottomBtn {
+      background-color: #2563EB;
+      border: none;
+      border-radius: 8px;
+      color: #ECF0FF;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 52px;
+      width: 300px;
+
+      /* place it at the bottom right corner */
+      position: fixed;
+      bottom: 50px;
+      left: 50%;
+      /* keep it at the top of everything else */
+      z-index: 100;
+      /* hide with opacity */
+      opacity: 0;
+      /* also add a translate effect */
+      transform: translate(-50%, 100px);
+      /* and a transition */
+      transition: all .5s ease
+    }
+
+    .error-container {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 0 20px;
+    }
+
+    .error-container h2 {
+      margin-top: 40px;
+      color: #111928;
+    }
+
+    .error-container p {
+      margin-top: 15px;
+      color: #6B7280;
+    }
+
+    .error-container a {
+      margin-top: 15px;
+      padding: 15px 30px;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      color: #1F2A37;
+      font-weight: 500;
+    }
+
+    .showBtn {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    .bookipay-small-ad-container {
+      background: var(--gray-50, #F9FAFB);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      margin-top: auto;
+      padding-top: 26px;
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+
+    .bookipay-small-ad-header {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .bookipay-small-ad-header-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bookipay-small-ad-heading {
+      color: var(--Neutral-Grey-900, #0F172A);
+      text-align: center;
+
+      /* text-2xl (24)/font-semibold */
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%;
+      /* 36px */
+      margin-bottom: 40px;
+    }
+
+    .bookipay-small-ad-cta {
+      display: inline-flex;
+      padding: 14px 24px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--BookiPay-primary-700, #371BB1);
+      background-color: transparent;
+    }
+
+    .bookipay-small-ad-cta-label {
+      margin-bottom: 48px;
+
+      color: var(--BookiPay-primary-700, #371BB1);
+
+      /* text-base/font-medium */
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 150%;
+      /* 24px */
+    }
+
+    .bookipay-small-ad-cta-label:hover {
+      color: var(--BookiPay-primary-700, #371BB1);
+    }
+
+    .bookipay-small-ad-phone-frame {
+      background: #312D44;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      width: 316px;
+      height: 168px;
+    }
+
+    .bookipay-small-ad-billsample {
+      transform: scale(1.2) translateY(28px);
+      display: flex;
+      padding: 26.962px 21.78px;
+      flex-shrink: 0;
+
+      border-radius: 17.462px;
+      background: #FFF;
+      box-shadow: 0px 10.892px 19.161px 0px rgba(0, 0, 0, 0.07);
+
+      gap: 18.775px;
+    }
+
+    .bookipay-small-ad-billsample-icon-container {
+      border-radius: 9999px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+      background-color: #E5E7EB;
+      position: relative;
+    }
+
+    .red-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: #F87171;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    .bookipay-small-ad-billsample-vendor {
+      color: var(--Black, #0F172A);
+      font-family: 'Inter', sans-serif;
+      font-size: 18.775px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    .bookipay-small-ad-billsample-message {
+      color: var(--Black, #0F172A);
+      font-family: 'Inter', sans-serif;
+      font-size: 18.775px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 23.469px;
+      /* 125% */
+    }
+
+    .bookipay-small-ad-billsample-when {
+      color: var(--Black, #0F172A);
+      text-align: right;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.081px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    .bookipay-small-ad-billsample-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .bookipay-text-ad {
+      display: flex;
+      flex-direction: row;
+      padding: 30px 32px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      gap: 8px;
+
+      border-radius: 4px;
+      background: var(--gray-50, #F9FAFB);
+    }
+
+    @media screen and (min-width: 992px) and (max-width: 1559px) {
+      .bookipay-text-ad {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+
+    .bookipay-text-ad-message {
+      flex: 1;
+      margin: 0;
+
+      color: var(--Neutral-Grey-900, #0F172A);
+
+      /* text-xl (20)/font-medium */
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 150%;
+      /* 30px */
+    }
+
+    .bookipay-text-ad-cta {
+      display: flex;
+      padding: 12px 20px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background-color: #F9FAFB;
+
+      border-radius: 8px;
+      border: 1px solid var(--BookiPay-primary-700, #371BB1);
+    }
+
+    .bookipay-text-ad-cta-label {
+      color: var(--BookiPay-primary-700, #371BB1);
+
+      /* text-base/font-medium */
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 150%;
+      /* 24px */
+    }
+
+    .bookipay-medium-ad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      padding: 0 38px;
+    }
+
+    .bookipay-medium-ad-header {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 64px;
+    }
+
+    .bookipay-medium-ad-heading {
+      margin-bottom: 48px;
+      color: var(--Neutral-Grey-900, #0F172A);
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 36px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      letter-spacing: -0.36px;
+    }
+
+    .bookipay-medium-ad-cta {
+      margin-bottom: 64px;
+      display: flex;
+      width: 323px;
+      padding: 14px 24px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+
+      border: none;
+      border-radius: 8px;
+      background: #371BB1;
+      color: white;
+
+      /* text-base/font-medium */
+      font-family: 'Inter', 'sans-serif';
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 150%;
+      /* 24px */
+    }
+
+    .bookipay-medium-ad-cta:hover {
+      color: white;
+    }
+
+    .bookipay-ad-cta {
+      cursor: pointer !important;
+    }
+
+    .bookipay-ad-cta-label {
+      text-decoration: none !important;
+    }
+
+    .bookipay-medium-ad-img {
+      margin-top: auto;
+    }
+
+    .bookipay-medium-ad-img img {
+      width: 100%;
+    }
+
+    @media screen and (max-width: 992px) {
+      .scrollToBottomBtn {
+        left: 50%;
+      }
+    }
+
+    @media only screen {
+      .inv-container {
+        width: 100%;
+        max-width: 1560px;
+        margin: 0 auto;
+        position: relative;
+      }
+    }
+
+
+
+    @media only screen and (min-width: 1000px) {
+      .container-fluid {
+        background-color: #fff;
+        min-height: 100vh;
+      }
+    }
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+
+    .dropdown button {
+      background-color: white;
+      min-width: 140px;
+      width: max-content;
+      height: 44px;
+      border-radius: 8px;
+      color: #111928;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #D1D5DB;
+      cursor: pointer;
+    }
+
+    .dropdown button .flag {
+      margin-right: 8px;
+    }
+
+    .dropdown button img,
+    .dropdown-content li img {
+      width: 20px;
+    }
+
+    .dropdown button,
+    .dropdown-content li {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      position: relative;
+      text-transform: capitalize;
+    }
+
+    .dropdown button:hover {
+      cursor: pointer;
+    }
+
+    .dropdown .check {
+      position: absolute;
+      right: -10px;
+      top: 10px;
+    }
+
+    .dropdown .chevron {
+      margin-left: 8px;
+    }
+
+    /* Style for the dropdown content */
+    .dropdown-content {
+      right: 0;
+      display: none;
+      position: absolute;
+      top: 54px;
+      padding: 0;
+      background-color: #F9FAFB;
+      min-width: 250px;
+      box-shadow: 0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08);
+      z-index: 1;
+      border-radius: 8px;
+      overflow-y: scroll;
+      max-height: 300px;
+    }
+
+    /* Style for the dropdown content items */
+    .dropdown-content li {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #101828;
+      padding: 10px 14px;
+      text-decoration: none;
+      justify-content: start;
+      text-align: left;
+    }
+
+    .dropdown-content li img {
+      margin: 0 20px 0px 0px;
+    }
+
+    /* Style for the dropdown content items on hover */
+    .dropdown-content li:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .dropdown-tooltip {
+      display: none;
+      padding: 6.5px 12px;
+      border-radius: 8px;
+      background: #1F2A37;
+      position: absolute;
+      color: #FFF;
+      font-size: 14px;
+      top: 67px;
+      right: 0;
+      z-index: 2;
+      min-width: 220px;
+      text-align: center;
+    }
+
+    .dropdown-tooltip:after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      background: #1F2A37;
+      width: 10px;
+      height: 10px;
+      right: calc(50% - 5px);
+      transform: rotate(45deg);
+    }
+
+    /* Show the dropdown content when the dropdown button is clicked */
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    #dropdown-btn:hover~.dropdown-tooltip {
+      display: block;
+    }
+
+    /* Animate the dropdown content */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dropdown-content {
+      animation: slideIn 0.3s ease-out;
+    }
+
+    /* Scrollbar styles */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border-radius: 8px;
+      background: #c2c9d2;
+    }
+
+    .document-print {
+      margin-left: 8px;
+    }
+
+    .document-print,
+    .document-export {
+      min-height: 48px;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #D1D5DB;
+      background: #FFF;
+      text-decoration: none;
+    }
+
+    .document-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .document-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #000;
+    }
+
+    .document-action img {
+      margin-right: 8px;
+    }
+
+    .timezone-container {
+      display: flex;
+      align-items: center;
+      max-width: 22.5cm;
+      margin: 0 auto;
+      background-color: #F3F4F6;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .timezone-container svg {
+      margin-right: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+
+
+  <div class="inv-container">
+    <div class="container-fluid">
+      <div class="row noprint">
+        <div class="col-lg-12 px-0">
+          <div class="row pt-2 pt-lg-4 mb-4" style="max-width: 23cm; margin-right: auto; margin-left: auto">
+
+            <div class="col-lg-12 col-md-12 mt-3 mt-sm-3 mt-md-2 noprint">
+              <div class="document-actions">
+                <a href="#" id="exportPdfBtn" class="document-export">
+                  <div class="document-action">
+                    <img class="download" src="images/download.svg">
+                    PDF
+                  </div>
+                </a>
+                <a href="javascript:;" onclick="window.print()" class="document-print">
+                  <div class="document-action">
+                    <img class="print" src="images/print.svg">
+                    Print
+                  </div>
+                </a>
+              </div>
+              <!-- <div class="text-sm-right noprint" style="position: absolute; right: 10px; top: 0px;">
+                  <div class="dropdown" tab-index="0">
+                    <button id="dropdown-btn"><img class="flag" src="images/US.svg">English<img class="chevron" src="images/chevron-down.svg"></button>
+                    <div class="dropdown-tooltip">You can select your language</div>
+                    <ul class="dropdown-content" id="dropdown-content"><li value="0"><img class="flag" src="images/US.svg">English<img class="check" src="images/check.svg"></li><li value="0"><img class="flag" src="images/ES.svg">Spanish</li><li value="0"><img class="flag" src="images/FR.svg">French</li><li value="0"><img class="flag" src="images/PT.svg">Portuguese</li><li value="0"><img class="flag" src="images/TW.svg">Chinese</li></ul>
+                  </div>
+                </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12 px-0 px-sm-1 pb-2 order-lg-1 order-2">
+          <div class="print inv-full">
+
+
+            <link rel="stylesheet" href="css/bootstrap.min.css"
+              integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+              crossorigin="anonymous">
+            <link href="css/font-awesome.min.css" rel="stylesheet">
+            <style>
+              * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+              }
+
+              body {
+                font-size: 18px;
+                -webkit-hyphens: auto;
+                -ms-hyphens: auto;
+                hyphens: auto;
+                word-break: break-word;
+              }
+
+              .invoice-body {
+                background: #fff;
+                padding: 30px 50px;
+              }
+
+              .invoice-company {
+                font-size: 20px
+              }
+
+              .invoice-header {
+                /* margin: 0 -50px; */
+                background: #f0f3f4;
+                padding: 25px 50px;
+              }
+
+              .invoice-content {
+                padding: 20px 38px 10px;
+              }
+
+              /* .invoice-date, */
+              /* .invoice-from, */
+              /* .invoice-to { */
+              /* display: table-cell; */
+              /* width: 1% */
+              /* } */
+
+              .table td,
+              .table th {
+                padding: .50rem .75rem;
+              }
+
+              .invoice-from,
+              .invoice-to {
+                padding-right: 20px
+              }
+
+              .invoice-date .date,
+              .invoice-from strong,
+              .invoice-to strong {
+                font-size: 18px;
+                font-weight: 600
+              }
+
+              .invoice-date {
+                /* text-align: right; */
+                padding-left: 15px
+              }
+
+              .invoice-price {
+                /* background: #f0f3f4; */
+                display: table;
+                width: 100%
+              }
+
+              .invoice-price .invoice-price-left,
+              .invoice-price .invoice-price-right {
+                display: table-cell;
+                padding: 20px 12px 16px;
+                font-size: 20px;
+                font-weight: 600;
+                width: 70%;
+                position: relative;
+                vertical-align: middle
+              }
+
+              .invoice-price .invoice-price-row {
+                display: table;
+                float: left;
+              }
+
+              .invoice-price .invoice-price-right {
+                width: 30%;
+                background: #f0f3f4;
+                color: black;
+                border: 2px solid #f0f3f4;
+                font-size: 28px;
+                text-align: right;
+                vertical-align: bottom;
+                font-weight: 300;
+                right: 38px;
+                padding: 28px 12px 16px;
+              }
+
+              .bookipay-payment-pay-btn {
+                right: 0;
+                width: 220px;
+                text-align: center;
+                border-radius: 5px;
+                font-size: 17px;
+                font-weight: 700;
+                background: #067EED;
+                border: none;
+                color: white;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                text-transform: uppercase;
+              }
+
+              .bookipay-payment-pay-btn:hover {
+                background: #0571d6;
+                color: #fff;
+              }
+
+              .invoice-price .invoice-price-right .bookipay-payment-with-span {
+                font-size: 12px;
+                margin-top: 13px;
+                margin-bottom: 10px;
+                font-size: 12px;
+                width: 140px;
+                right: 0;
+                float: right;
+                text-align: center;
+              }
+
+              .invoice-price .invoice-price-right small {
+                display: block;
+                opacity: .7;
+                position: absolute;
+                top: 10px;
+                left: 12px;
+                font-size: 18px
+              }
+
+              .invoice-price .invoice-price-right span {
+                display: block;
+                font-weight: 400;
+              }
+
+              .invoice-footer {
+                border-top: 1px solid #ddd;
+                padding-top: 10px;
+                font-size: 18px
+              }
+
+              .invoice-note {
+                color: #999;
+                margin-top: 80px;
+                font-size: 85%
+              }
+
+
+              .btn.btn-white,
+              .btn.btn-white.disabled,
+              .btn.btn-white.disabled:focus,
+              .btn.btn-white.disabled:hover,
+              .btn.btn-white[disabled],
+              .btn.btn-white[disabled]:focus,
+              .btn.btn-white[disabled]:hover {
+                color: #2d353c;
+                background: #fff;
+                border-color: #d9dfe3;
+              }
+
+              .table-inline-block {
+                display: inline-block;
+              }
+
+              .page-not-break {
+                page-break-before: auto;
+                page-break-after: auto;
+                page-break-inside: avoid;
+                /* reak-before: auto; */
+                break-after: auto;
+                break-inside: avoid;
+              }
+
+              @media print {
+                .col-md-6 {
+                  -ms-flex: 0 0 50%;
+                  flex: 0 0 50%;
+                  max-width: 50%;
+                  width: 50%;
+                  float: left
+                }
+
+                .mb-md-0 {
+                  margin-bottom: 0;
+                }
+
+                .text-md-right {
+                  text-align: right;
+                }
+
+                .d-md-table-cell {
+                  display: table-cell !important;
+                }
+
+                .d-md-block {
+                  display: block !important;
+                }
+
+                .d-md-none {
+                  display: none !important;
+                }
+
+                @page {
+                  size: A4;
+                  margin: 0.66cm 0.66cm 0.66cm 0.66cm;
+                }
+
+                body,
+                page,
+                html {
+                  /*width: 21cm; */
+                  /*margin: 0;  */
+                  width: 100%;
+                  box-shadow: 0;
+                  background-color: #fff;
+                  display: block;
+                }
+
+                .print {
+                  max-width: 100%;
+                  margin: 0 auto 0 auto;
+                }
+
+                .no-print {
+                  display: none;
+                }
+
+                /* .invoice-body {
+        padding:10;
+      } */
+                /* #invoice {} */
+
+                .invoice-price .invoice-price-right {
+                  background: #f0f3f4;
+                  color: black;
+                  border: 2px solid #f0f3f4;
+                }
+
+              }
+
+              .text-left {
+                text-align: left;
+              }
+
+              .text-center {
+                text-align: center;
+              }
+
+              .text-right {
+                text-align: right;
+              }
+
+              @media only screen {
+                #invoice {
+                  margin-top: 10px;
+                  max-width: 28cm;
+                  zoom: 0.8;
+                  box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.2);
+                  margin-right: auto;
+                  margin-left: auto;
+                  background: white;
+                }
+
+                .noInScreen {
+                  display: none;
+                }
+              }
+
+              @media (min-width: 575.99px) {
+                .invoice-detail-right {
+                  max-width: 200px;
+                }
+              }
+
+              .item-last {
+                width: 15%;
+              }
+
+              @media only screen and (max-width: 575.98px) {
+                .invoice-price-right {
+                  width: 290px !important;
+                  display: block !important;
+                }
+
+                .item-last {
+                  width: 30%
+                }
+
+                .invoice-body {
+                  padding: 30px
+                }
+
+                .invoice-header {
+                  padding: 20px 30px;
+                }
+
+                .invoice-content {
+                  padding: 18px;
+                }
+
+                .invoice-price .invoice-price-right {
+                  right: 18px;
+                }
+
+                #invoice-logo {
+                  max-width: 100%;
+                  display: block;
+                }
+
+                .invoice-date {
+                  margin-top: 10px;
+                  /*border-top: 1px solid #dee2e6;*/
+                }
+              }
+
+              .table-small td {
+                padding: 8px 12px
+              }
+
+              .table-invoice-header {
+                background: #f0f3f4
+              }
+
+              .surcharge {
+                margin-top: 3px;
+                font-size: 12px;
+                color: #999;
+              }
+
+              h1,
+              h2,
+              h3,
+              h4 {
+                margin-top: 15px
+              }
+
+              h1 {
+                font-size: 27px
+              }
+
+              h2 {
+                font-size: 22px
+              }
+
+              .card-image {
+                width: 45px;
+              }
+
+              .seperate-line {
+                border-top: 1px solid #dee2e6;
+                margin-top: 20px;
+                margin-bottom: 10px;
+              }
+
+              .signature-img {
+                width: 220px;
+                margin-top: 20px;
+                max-height: -moz-calc(100% - 20px);
+                max-height: -webkit-calc(100% - 20px);
+                max-height: -o-cal(100% - 20px);
+                max-height: calc(100% - 20px);
+                object-fit: contain;
+              }
+            </style>
+
+            <div id="invoice" class="print">
+              <!-- begin invoice-company -->
+              <div class="invoice-body">
+                <div class="row">
+                  <div class="col-sm-12 col-md-6 mb-3 mb-md-0" style="padding-top:10px">
+                    <img src="images/fountmedlogo.png" alt="logo" width="100px">
+                    <h1>PRINT INVOICE</h1>
+                  </div>
+                  <div class="col-sm-12 col-md-6 text-md-right">
+                    <h1>Invoice</h1>
+                    <div class="text-inverse mb-1" style="font-size: 20px;">
+                      <strong>FOUNTMED</strong>
+                    </div>
+                    <address class="m-t-5 m-b-5">
+                      <div class="mb-2">
+
+
+
+                        <div>Lagos State</div>
+                        <div>NIGERIA</div>
+                      </div>
+
+                      <div>+2348067147697, +2347030136824</div>
+                      <div>9 College, African Church Rd, Lagos</div>
+
+                    </address>
+                  </div>
+                </div>
+              </div>
+              <!-- end invoice-company -->
+              <!-- begin invoice-header -->
+              <div class="invoice-header">
+                <div class="row">
+                  <div class="invoice-to col-sm-12 col-md-6">
+                    <strong>BILL TO</strong>
+                    <div class="text-inverse mb-1">
+                      <small style="font-size: 18px;" id="customerName">
+                        <%= invoiceDetails[0].name %>
+                      </small>
+                    </div>
+                    <address class="m-t-5 m-b-5">
+                      <div id="customerNumber">
+                        <%= invoiceDetails[0].phone_no %>
+                      </div>
+                    </address>
+                  </div>
+
+                  <div class="invoice-date col-sm-12 col-md-6">
+                    <div class="row text-md-right">
+                      <div class="col-6 col-md">
+                        <strong>Issue date</strong>
+                      </div>
+                      <div class="col-6 col-md invoice-detail-right" id="issueDate">
+                        <%= invoiceDetails[0].issue_date %>
+                      </div>
+                    </div>
+                    <div class="row text-md-right">
+                      <div class="col-6 col-md">
+                        <strong>Due date</strong>
+                      </div>
+                      <div class="col-6 col-md invoice-detail-right" id="dueDate">
+                        <%= invoiceDetails[0].due_date %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- end invoice-header -->
+              <!-- begin invoice-content -->
+              <div class="invoice-content">
+                <div class="table-responsive">
+                  <table class="table table-invoice">
+                    <thead>
+                      <tr class="table table-invoice">
+                        <th class="text-left">
+                          Service
+                        </th>
+                        <th class="text-right d-none d-md-table-cell" width="15%">
+                          Price
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div style="display: inline-block">
+                            <span class="text-inverse">
+                              <% for( let i=0; i < invoiceDetails.length; i++ ) { %>
+                                <strong id="services">
+                                  <%= invoiceDetails[i].service_name %>
+                                </strong>
+                                <% } %>
+                            </span>
+                            <div class="mt-2"></div>
+                          </div>
+                        </td>
+
+                        <% for( let i=0; i < invoiceDetails.length; i++ ) { %>
+                          <td class="text-right" id="price">
+                            ₦<%= invoiceDetails.service_cost %>
+                          </td>
+                          <% } %>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <hr>
+                <div class="row">
+                  <div class="col-12">
+                    <table class="table table-borderless table-small">
+                      <tbody>
+                        <tr>
+                          <td class="d-none d-md-table-cell" rowspan="3">
+                            <h2 style="margin-top: 0; font-size: 18px; font-weight: 700;">Payment Instruction</h2>
+                            Payment method- <span id="paymentMethod">
+                              <%= invoiceDetails.payment_method ? invoiceDetails.payment_method : 'N/A' %>
+                            </span> <br>
+                            Account number- <span id="accountNumber">
+                              <%= invoiceDetails.account_number ? invoiceDetails.account_number : 'N/A' %>
+                            </span><br>
+                            Account name- <span id="accountName">
+                              <%= invoiceDetails.account_name ? invoiceDetails.account_name : 'N/A' %>
+                            </span><br>
+                            Bank- <span id="bank">
+                              <%= invoiceDetails.bank_name ? invoiceDetails.bank_name : 'N/A' %>
+                            </span><br>
+                          </td>
+                          <td class="text-md-right" width="22%">
+                            Subtotal
+                          </td>
+                          <% for( let i=0; i < invoiceDetails.length; i++ ) { %>
+                            <td class="text-right" id="price">
+                              ₦<%= invoiceDetails.service_cost %>
+                            </td>
+                            <% } %>
+                        </tr>
+                        <tr>
+                          <td class="text-md-right" width="22%">Discount (<span id="discountPercentage">
+                              <%= invoiceDetails.discount %>
+                            </span>%)</td>
+                          <td class="text-right" width="22%">(₦<span id="takeOutAmount">
+                              0
+                            </span>)</td>
+                        </tr>
+                        <tr>
+                          <td class="text-md-right" width="22%" style="border-bottom: 1px solid #ddd">Total</td>
+                          <td class="text-right" width="22%" style="border-bottom: 1px solid #ddd">₦<span
+                              id="discountAmount">
+                              <%= invoiceDetails.discount_amount %>
+                            </span></td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-left: 45px;">
+                <p><strong>Deposit</strong> : ₦<span id="deposit">
+                    <%= invoiceDetails.deposit %>
+                  </span></p>
+              </div>
+
+              <div style="margin-left: 45px;">
+                <p><strong>Balance</strong> : ₦<span id="balance">
+                    <%= invoiceDetails.balance %>
+                  </span></p>
+              </div>
+              <!-- end invoice-content -->
+
+              <!-- begin invoice-price -->
+              <div class="invoice-price page-not-break">
+                <div class="invoice-price-left text-right">
+                  <!-- begin bookipay payment -->
+                  <div class="d-none d-md-block"></div>
+                  <!-- end bookipay payment -->
+                </div>
+                <div class="invoice-price-right">
+                  <small>Amount Due
+                  </small>
+                  <span class="f-w-600 mt-3">₦<%= invoiceDetails.discount_amount %></span>
+                </div>
+              </div>
+              <!-- end invoice-price -->
+
+              <!-- begin invoice-payment-link -->
+
+              <!-- end invoice-payment-link -->
+              <div class="invoice-body">
+                <!-- begin invoice-note -->
+
+                <!-- end invoice-note -->
+                <!-- begin invoice-signature -->
+                <div class="seperate-line"></div>
+
+
+                <!-- end invoice-signature -->
+                <!-- begin invoice-attachments -->
+                <div style="text-align: center">
+                  <br>
+                  <strong>
+                    <p>Copyright @FountMed2024</p>
+                  </strong>
+
+
+                </div>
+              </div>
+              <!-- end invoice-attachments -->
+            </div>
+            <!-- end invoice-attachments -->
+          </div>
+        </div>
+
+
+      </div>
+      <div class="print inv-deposit" style="display:none"></div>
+    </div>
+
+  </div>
+  <div class="row noprint">
+    <div class="col-lg-12 pt-3 pt-lg-0 pb-5">
+
+      <div class="noprint" style="
+                text-align: center;
+                margin: 0 auto 0 auto;
+                color: rgb(108, 108, 108);
+                font-size: 16px;
+              ">
+
+
+      </div>
+    </div>
+  </div>
+  </div>
+  <script src="js/bundle.min.js" integrity="sha384-S3qfdh3AsT1UN84WIYNuOX9vVOoFg3nB17Jp5/pTFGDBGBt+dtz7MGAV845efkZr"
+    crossorigin="anonymous"></script>
+
+  <script async="" src="js/js.js"></script>
+</body>
+
+</html>
