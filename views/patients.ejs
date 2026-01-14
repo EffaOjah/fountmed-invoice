@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FountMed Invoice System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <nav id="sidebar">
+        <div class="sidebar-header">
+          <img
+            src="/images/fountmedlogo.png"
+            alt="FountMed Logo"
+            class="logo"
+          />
+          <h3>FountMed</h3>
+        </div>
+
+        <ul class="components">
+          <li>
+            <a href="/">
+              <i class="bi bi-grid-fill"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#invoiceSubmenu"
+              data-bs-toggle="collapse"
+              aria-expanded="false"
+              class="dropdown-toggle"
+            >
+              <i class="bi bi-receipt"></i>
+              <span>Invoices</span>
+            </a>
+            <ul class="collapse list-unstyled" id="invoiceSubmenu">
+              <li><a href="/">New Invoice</a></li>
+              <li><a href="/invoice/history">Invoice History</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/patients">
+              <i class="bi bi-people-fill"></i>
+              <span>Patients</span>
+            </a>
+          </li>
+          <li>
+            <a href="/doctors">
+              <i class="bi bi-person-badge-fill"></i>
+              <span>Doctors</span>
+            </a>
+          </li>
+          <li>
+            <a href="/services">
+              <i class="bi bi-gear-fill"></i>
+              <span>Services</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Page Content -->
+      <div id="content">
+        <div class="top-header">
+          <div class="header-left">
+            <button type="button" id="sidebarCollapse">
+              <i class="bi bi-list"></i>
+            </button>
+            <h1 class="page-title mb-0">Patients</h1>
+          </div>
+        </div>
+
+        <div class="main-content">
+          <div class="card">
+            <div
+              class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3"
+            >
+              <h2 class="card-title mb-0">All Patients</h2>
+              <button
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#newPatientModal"
+              >
+                <i class="bi bi-plus-circle"></i> Add Patient
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Phone</th>
+                      <th>Email</th>
+                      <th>City</th>
+                      <th class="actions-cell">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (patients.length < 1) { %>
+                    <tr>
+                      <td colspan="5" class="text-center py-5">
+                        <i
+                          class="bi bi-people"
+                          style="font-size: 48px; color: var(--gray-300)"
+                        ></i>
+                        <p class="text-muted mt-3">
+                          No patients registered yet
+                        </p>
+                      </td>
+                    </tr>
+                    <% } else { %> <% patients.forEach((patient) => { %>
+                    <tr>
+                      <td><strong><%= patient.name %></strong></td>
+                      <td><%= patient.phone_no %></td>
+                      <td><%= patient.email || '-' %></td>
+                      <td><%= patient.city %></td>
+                      <td class="actions-cell">
+                        <button class="btn btn-sm btn-outline-secondary">
+                          <i class="bi bi-pencil"></i>
+                        </button>
+                        <form
+                          action="/patients/delete/<%= patient.patient_id %>"
+                          method="POST"
+                          class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to delete this patient?')"
+                        >
+                          <button
+                            type="submit"
+                            class="btn btn-sm btn-outline-danger"
+                            title="Delete Patient"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                    <% }) %> <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Patient Modal -->
+        <div
+          class="modal fade"
+          id="newPatientModal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Add New Patient</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <form action="/add-patient" method="POST">
+                  <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      class="form-control"
+                      placeholder="Enter full name"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input
+                      type="tel"
+                      name="phoneNumber"
+                      class="form-control"
+                      placeholder="Enter phone number"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input
+                      type="email"
+                      name="email"
+                      class="form-control"
+                      placeholder="Enter email address"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input
+                      type="text"
+                      name="address"
+                      class="form-control"
+                      placeholder="Enter street address"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">City</label>
+                    <input
+                      type="text"
+                      name="city"
+                      class="form-control"
+                      placeholder="Enter city"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary-custom w-100">
+                    Add Patient
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebarCollapse = document.getElementById("sidebarCollapse");
+        const sidebar = document.getElementById("sidebar");
+
+        if (sidebarCollapse && sidebar) {
+          sidebarCollapse.addEventListener("click", function () {
+            sidebar.classList.toggle("active");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

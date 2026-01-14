@@ -1,566 +1,573 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=1024">
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-  <title>Invoice Template</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f5f5f5;
-      padding: 20px;
-    }
-
-    .invoice-container {
-      max-width: 800px;
-      margin: 0 auto;
-      background-color: white;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .header-bar {
-      height: 15px;
-      background-color: #8cd0f3;
-    }
-
-    .invoice-content {
-      padding: 40px;
-    }
-
-    .invoice-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 40px;
-    }
-
-    .invoice-title {
-      font-size: 36px;
-      font-weight: normal;
-      color: #888;
-      letter-spacing: 2px;
-    }
-
-    .logo-section {
-      text-align: right;
-    }
-
-    .logo {
-      width: 80px;
-      height: 80px;
-      /* background-color: #666; */
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
-      margin-bottom: 25px;
-      margin-left: auto;
-    }
-
-    .date-section {
-      display: inline-block;
-      text-align: right;
-      margin-bottom: 15px;
-    }
-
-    .date-label,
-    .invoice-no-label {
-      font-size: 11px;
-      color: #666;
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
-
-    .date-value,
-    .invoice-no-value {
-      border: 1px solid #ccc;
-      padding: 8px;
-      font-size: 12px;
-      width: 150px;
-      text-align: center;
-    }
-
-    .company-info {
-      font-size: 12px;
-      color: #333;
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-
-    .company-info div {
-      margin-bottom: 2px;
-    }
-
-    .payment-terms {
-      font-size: 10px;
-      color: #888;
-      font-style: italic;
-      text-align: right;
-      margin-top: 10px;
-    }
-
-    .billing-section {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 30px;
-    }
-
-    .bill-to,
-    .project-details {
-      flex: 1;
-    }
-
-    .project-details {
-      margin-left: 100px;
-    }
-
-    .section-title {
-      font-size: 11px;
-      font-weight: bold;
-      color: #333;
-      margin-bottom: 15px;
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 5px;
-    }
-
-    .billing-info,
-    .project-info {
-      font-size: 12px;
-      color: #333;
-      line-height: 1.6;
-    }
-
-    .billing-info div,
-    .project-info div {
-      margin-bottom: 3px;
-    }
-
-    .items-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-    }
-
-    .items-table th {
-      background-color: #8cd0f3;
-      color: white;
-      padding: 12px 8px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .items-table td {
-      border: 1px solid #ddd;
-      padding: 12px 8px;
-      text-align: center;
-      font-size: 11px;
-      min-height: 25px;
-    }
-
-    .items-table .serial-col {
-      width: 10%;
-    }
-
-    .items-table .description-col {
-      text-align: left;
-      width: 40%;
-    }
-
-    .items-table .hours-col {
-      width: 15%;
-    }
-
-    .items-table .rate-col {
-      width: 15%;
-    }
-
-    .items-table .total-col {
-      width: 15%;
-    }
-
-    .items-table .total-col {
-      text-align: right;
-      padding-right: 15px;
-    }
-
-    .remarks-section {
-      margin-top: 20px;
-      margin-bottom: 30px;
-    }
-
-    .remarks-title {
-      font-size: 11px;
-      font-weight: bold;
-      color: #333;
-      margin-bottom: 10px;
-    }
-
-    .totals-section {
-      margin-top: 30px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 11px;
-    }
-
-    .total-label {
-      width: 150px;
-      text-align: right;
-      font-weight: bold;
-      color: #333;
-      padding-right: 20px;
-    }
-
-    .total-value {
-      width: 80px;
-      text-align: right;
-      padding: 5px 15px 5px 8px;
-    }
-
-    .balance-due {
-      margin-top: 20px;
-      padding-top: 15px;
-      border-top: 3px solid #333;
-      border-bottom: 3px solid #333;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      font-size: 14px;
-      font-weight: bold;
-      padding-bottom: 15px;
-    }
-
-    .balance-due .label {
-      padding-right: 20px;
-    }
-
-    .balance-due .amount {
-      width: 80px;
-      text-align: right;
-      padding-right: 15px;
-    }
-
-    .footer-bar {
-      height: 15px;
-      background-color: #8cd0f3;
-      margin-top: 40px;
-    }
-
-    .download-btn {
-      display: block;
-      width: 200px;
-      margin: 20px auto;
-      padding: 10px;
-      background: transparent;
-      border: solid 2px #8cd0f3;
-      color: #8cd0f3;
-      text-align: center;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .print-btn {
-      display: block;
-      width: 200px;
-      margin: 20px auto;
-      padding: 10px;
-      background: #8cd0f3;
-      color: #fff;
-      text-align: center;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .download-btn:hover {
-      background: #37708d;
-    }
-
-    .invoice-container {
-      width: 100%;
-      padding: 20px;
-      box-sizing: border-box;
-      background: white;
-      color: #000;
-    }
-
-    /* Prevent content from being cut mid-page */
-    .page-break {
-      page-break-before: always;
-    }
-
-    @media print {
-      .no-print {
-        display: none;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1024" />
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <title>Invoice Template</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-    }
 
-    /* Force fixed width for invoice when exporting */
-    @media print {
-      #invoice {
-        width: 800px;
-        /* lock desktop width */
-        margin: auto;
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        padding: 20px;
       }
-    }
-  </style>
-</head>
 
-<body>
-  <div class="invoice-container">
-    <div class="header-bar"></div>
+      .invoice-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
 
-    <div class="invoice-content">
-      <div class="invoice-header">
-        <div>
-          <h1 class="invoice-title">INVOICE</h1>
-          <div class="company-info">
-            <div id="companyName">FOUNTMED</div>
-            <div>9 College, African Church Rd, Lagos</div>
-            <!-- <div>&lt;City, State, Zip/Post Code&gt;</div> -->
-            <div>+2348067147697, +2347030136824</div>
-            <!-- <div>&lt;Email Address&gt;</div> -->
+      .header-bar {
+        height: 15px;
+        background-color: #8cd0f3;
+      }
+
+      .invoice-content {
+        padding: 40px;
+      }
+
+      .invoice-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 40px;
+      }
+
+      .invoice-title {
+        font-size: 36px;
+        font-weight: normal;
+        color: #888;
+        letter-spacing: 2px;
+      }
+
+      .logo-section {
+        text-align: right;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        /* background-color: #666; */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 25px;
+        margin-left: auto;
+      }
+
+      .date-section {
+        display: inline-block;
+        text-align: right;
+        margin-bottom: 15px;
+      }
+
+      .date-label,
+      .invoice-no-label {
+        font-size: 11px;
+        color: #666;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .date-value,
+      .invoice-no-value {
+        border: 1px solid #ccc;
+        padding: 8px;
+        font-size: 12px;
+        width: 150px;
+        text-align: center;
+      }
+
+      .company-info {
+        font-size: 12px;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .company-info div {
+        margin-bottom: 2px;
+      }
+
+      .payment-terms {
+        font-size: 10px;
+        color: #888;
+        font-style: italic;
+        text-align: right;
+        margin-top: 10px;
+      }
+
+      .billing-section {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+      }
+
+      .bill-to,
+      .project-details {
+        flex: 1;
+      }
+
+      .project-details {
+        margin-left: 100px;
+      }
+
+      .section-title {
+        font-size: 11px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+      }
+
+      .billing-info,
+      .project-info {
+        font-size: 12px;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .billing-info div,
+      .project-info div {
+        margin-bottom: 3px;
+      }
+
+      .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      .items-table th {
+        background-color: #8cd0f3;
+        color: white;
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+      }
+
+      .items-table td {
+        border: 1px solid #ddd;
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 11px;
+        min-height: 25px;
+      }
+
+      .items-table .serial-col {
+        width: 10%;
+      }
+
+      .items-table .description-col {
+        text-align: left;
+        width: 40%;
+      }
+
+      .items-table .hours-col {
+        width: 15%;
+      }
+
+      .items-table .rate-col {
+        width: 15%;
+      }
+
+      .items-table .total-col {
+        width: 15%;
+      }
+
+      .items-table .total-col {
+        text-align: right;
+        padding-right: 15px;
+      }
+
+      .remarks-section {
+        margin-top: 20px;
+        margin-bottom: 30px;
+      }
+
+      .remarks-title {
+        font-size: 11px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .totals-section {
+        margin-top: 30px;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 11px;
+      }
+
+      .total-label {
+        width: 150px;
+        text-align: right;
+        font-weight: bold;
+        color: #333;
+        padding-right: 20px;
+      }
+
+      .total-value {
+        width: 80px;
+        text-align: right;
+        padding: 5px 15px 5px 8px;
+      }
+
+      .balance-due {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 3px solid #333;
+        border-bottom: 3px solid #333;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        font-size: 14px;
+        font-weight: bold;
+        padding-bottom: 15px;
+      }
+
+      .balance-due .label {
+        padding-right: 20px;
+      }
+
+      .balance-due .amount {
+        width: 80px;
+        text-align: right;
+        padding-right: 15px;
+      }
+
+      .footer-bar {
+        height: 15px;
+        background-color: #8cd0f3;
+        margin-top: 40px;
+      }
+
+      .download-btn {
+        display: block;
+        width: 200px;
+        margin: 20px auto;
+        padding: 10px;
+        background: transparent;
+        border: solid 2px #8cd0f3;
+        color: #8cd0f3;
+        text-align: center;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .print-btn {
+        display: block;
+        width: 200px;
+        margin: 20px auto;
+        padding: 10px;
+        background: #8cd0f3;
+        color: #fff;
+        text-align: center;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .download-btn:hover {
+        background: #37708d;
+      }
+
+      .invoice-container {
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        background: white;
+        color: #000;
+      }
+
+      /* Prevent content from being cut mid-page */
+      .page-break {
+        page-break-before: always;
+      }
+
+      @media print {
+        .no-print {
+          display: none;
+        }
+      }
+
+      /* Force fixed width for invoice when exporting */
+      @media print {
+        #invoice {
+          width: 800px;
+          /* lock desktop width */
+          margin: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="invoice-container">
+      <div class="header-bar"></div>
+
+      <div class="invoice-content">
+        <div class="invoice-header">
+          <div>
+            <h1 class="invoice-title">INVOICE</h1>
+            <div class="company-info">
+              <div id="companyName">FOUNTMED</div>
+              <div>9 College, African Church Rd, Lagos</div>
+              <!-- <div>&lt;City, State, Zip/Post Code&gt;</div> -->
+              <div>+2348067147697, +2347030136824</div>
+              <!-- <div>&lt;Email Address&gt;</div> -->
+            </div>
+          </div>
+
+          <div class="logo-section">
+            <div class="logo">
+              <img src="/images/fountmedlogo.png" alt="logo" width="100px" />
+            </div>
+            <div class="date-section">
+              <div class="date-label">DATE</div>
+              <div class="date-value">
+                <%= (invoiceDetails[0].issue_date).toLocaleDateString() %>
+              </div>
+            </div>
+            <br />
+            <div class="date-section">
+              <div class="invoice-no-label">INVOICE NO.</div>
+              <div class="invoice-no-value">
+                <%= invoiceDetails[0].invoice_number %>
+              </div>
+            </div>
+            <div class="payment-terms">
+              Payment terms (due ON
+              <span style="font-weight: bold !important">
+                <%= (invoiceDetails[0].due_date).toLocaleDateString() %> </span
+              >);
+            </div>
           </div>
         </div>
 
-        <div class="logo-section">
-          <div class="logo">
-            <img src="/images/fountmedlogo.png" alt="logo" width="100px">
-          </div>
-          <div class="date-section">
-            <div class="date-label">DATE</div>
-            <div class="date-value">
-              <%= (invoiceDetails[0].issue_date).toLocaleDateString() %>
+        <div class="billing-section">
+          <div class="bill-to">
+            <div class="section-title">BILL TO</div>
+            <div class="billing-info">
+              <div>
+                <span class="fw-bold">Name:</span>
+                <%= invoiceDetails[0].name %>
+              </div>
+              <div>
+                <span class="fw-bold">Phone:</span>
+                <%= invoiceDetails[0].phone_no %>
+              </div>
+              <div>
+                <span class="fw-bold">Email:</span>
+                <%= invoiceDetails[0].email %>
+              </div>
+              <div>
+                <span class="fw-bold">City:</span>
+                <%= invoiceDetails[0].city %>
+              </div>
             </div>
           </div>
-          <br>
-          <div class="date-section">
-            <div class="invoice-no-label">INVOICE NO.</div>
-            <div class="invoice-no-value">
-              <%= invoiceDetails[0].invoice_number %>
-            </div>
-          </div>
-          <div class="payment-terms">Payment terms (due ON <span style="font-weight: bold !important;">
-              <%= (invoiceDetails[0].due_date).toLocaleDateString() %>
-            </span>);
-          </div>
-        </div>
-      </div>
 
-      <div class="billing-section">
-        <div class="bill-to">
-          <div class="section-title">BILL TO</div>
-          <div class="billing-info">
-            <div>
-              <span class="fw-bold">Name:</span>
-              <%= invoiceDetails[0].name %>
-            </div>
-            <div>
-              <span class="fw-bold">Phone:</span>
-              <%= invoiceDetails[0].phone_no %>
-            </div>
-            <div>
-              <span class="fw-bold">Email:</span>
-              <%= invoiceDetails[0].email %>
-            </div>
-            <div>
-              <span class="fw-bold">City:</span>
-              <%= invoiceDetails[0].city %>
+          <div class="project-details">
+            <div class="section-title">ACCOUNT DETAILS</div>
+            <div class="project-info">
+              <div>Account Name: <%= invoiceDetails[0].account_name %></div>
+              <div>Account Number: <%= invoiceDetails[0].account_number %></div>
+              <div>Bank Name: <%= invoiceDetails[0].bank_name %></div>
             </div>
           </div>
         </div>
 
-        <div class="project-details">
-          <div class="section-title">ACCOUNT DETAILS</div>
-          <div class="project-info">
-            <div>Account Name: <%= invoiceDetails[0].account_name %>
-            </div>
-            <div>Account Number: <%= invoiceDetails[0].account_number %>
-            </div>
-            <div>Bank Name: <%= invoiceDetails[0].bank_name %>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <table class="items-table">
-        <thead>
-          <tr>
-            <th class="serial-col">S/N</th>
-            <th class="description-col">DESCRIPTION</th>
-            <th class="hours-col">COST</th>
-            <!-- <th class="total-col">TOTAL</th> -->
-          </tr>
-        </thead>
-        <tbody>
-          <% for( let i=0; i < invoiceDetails.length; i++ ) { %>
+        <table class="items-table">
+          <thead>
             <tr>
-              <td>
-                <%= i + 1 %>
-              </td>
+              <th class="serial-col">S/N</th>
+              <th class="description-col">DESCRIPTION</th>
+              <th class="hours-col">COST</th>
+              <!-- <th class="total-col">TOTAL</th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <% for( let i=0; i < invoiceDetails.length; i++ ) { %>
+            <tr>
+              <td><%= i + 1 %></td>
               <td class="description-col">
                 <%= invoiceDetails[i].service_name %>
               </td>
-              <td>
-                ₦ <%= invoiceDetails[i].cost %>
-              </td>
+              <td>₦ <%= invoiceDetails[i].cost %></td>
               <!-- <td>0.00</td> -->
             </tr>
             <% } %>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
 
-      <div class="remarks-section">
-        <div class="remarks-title">Doctor:</div>
-        <div class="doctor">
-          <%= invoiceDetails[0].doctor %>
+        <div class="remarks-section">
+          <div class="remarks-title">Doctor:</div>
+          <div class="doctor"><%= invoiceDetails[0].doctor %></div>
         </div>
-      </div>
 
-      <div class="totals-section">
-        <!-- <div class="total-row">
+        <div class="totals-section">
+          <!-- <div class="total-row">
           <div class="total-label">SUBTOTAL :</div>
           <div class="total-value">0.00</div>
         </div> -->
-        <div class="total-row">
-          <div class="total-label">DISCOUNT :</div>
-          <div class="total-value">
-            <%= (invoiceDetails[0].discount) %>%
+          <div class="total-row">
+            <div class="total-label">DISCOUNT :</div>
+            <div class="total-value"><%= (invoiceDetails[0].discount) %>%</div>
           </div>
-        </div>
-        <!-- <div class="total-row">
+          <!-- <div class="total-row">
           <div class="total-label">SUBTOTAL LESS DISCOUNT</div>
           <div class="total-value">0.00</div>
         </div> -->
-        <div class="total-row">
-          <div class="total-label">DEPOSIT :</div>
-          <div class="total-value">
-            <%= (invoiceDetails[0].deposit) %>
+          <div class="total-row">
+            <div class="total-label">DEPOSIT :</div>
+            <div class="total-value">₦ <%= (invoiceDetails[0].deposit) %></div>
+          </div>
+          <div class="total-row">
+            <div class="total-label">BALANCE DUE :</div>
+            <div class="total-value">₦ <%= (invoiceDetails[0].balance) %></div>
           </div>
         </div>
-        <div class="total-row">
-          <div class="total-label">BALANCE DUE :</div>
-          <div class="total-value">
-            <%= (invoiceDetails[0].balance) %>
-          </div>
+
+        <div class="balance-due">
+          <div class="label">TOTAL -</div>
+          <div class="amount">₦ <%= invoiceDetails[0].deposit %></div>
         </div>
       </div>
 
-      <div class="balance-due">
-        <div class="label">TOTAL -</div>
-        <div class="amount">₦ <%= invoiceDetails[0].total_amount %>
-        </div>
+      <div
+        style="
+          display: flex;
+          gap: 10px;
+          justify-content: center;
+          margin-top: 20px;
+        "
+        class="no-print"
+      >
+        <a
+          href="/invoice/history"
+          class="download-btn"
+          style="border-color: #6c757d; color: #6c757d"
+          >Back to History</a
+        >
+        <a href="#" class="download-btn" onclick="downloadInvoiceAsImagePDF()"
+          >Download</a
+        >
+        <a href="#" class="print-btn" onclick="printInvoice()">Print</a>
       </div>
+
+      <div class="footer-bar"></div>
     </div>
 
-    <div style="display: flex; gap: -10px !important;">
-      <a href="#" class="download-btn" onclick="downloadInvoiceAsImagePDF()">Download</a>
-      <a href="#" class="print-btn" onclick="printInvoice()">Print</a>
-    </div>
+    <!-- Include jsPDF and html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-    <div class="footer-bar"></div>
-  </div>
+    <script>
+      function printInvoice() {
+        // Store original title
+        const originalTitle = document.title;
 
-  <!-- Include jsPDF and html2canvas -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        // Set a descriptive title for the PDF
+        const invoiceNo =
+          document.querySelector(".invoice-no-value").textContent || "Invoice";
+        const companyName =
+          document
+            .querySelector(".company-info div")
+            .textContent.replace(/[<>]/g, "") || "Company";
+        document.title = `${companyName} - ${invoiceNo}`;
 
+        // Print the document
+        window.print();
 
-  <script>
-    function printInvoice() {
-      // Store original title
-      const originalTitle = document.title;
-
-      // Set a descriptive title for the PDF
-      const invoiceNo = document.querySelector('.invoice-no-value').textContent || 'Invoice';
-      const companyName = document.querySelector('.company-info div').textContent.replace(/[<>]/g, '') || 'Company';
-      document.title = `${companyName} - ${invoiceNo}`;
-
-      // Print the document
-      window.print();
-
-      // Restore original title after printing
-      setTimeout(() => {
-        document.title = originalTitle;
-      }, 1000);
-    }
-
-    async function downloadInvoiceAsImagePDF() {
-      const invoiceElement = document.querySelector('.invoice-container');
-      if (!invoiceElement) {
-        alert('Invoice not found');
-        return;
+        // Restore original title after printing
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 1000);
       }
 
-      const { jsPDF } = window.jspdf;
+      async function downloadInvoiceAsImagePDF() {
+        const invoiceElement = document.querySelector(".invoice-container");
+        if (!invoiceElement) {
+          alert("Invoice not found");
+          return;
+        }
 
-      const invoiceNo = document.querySelector('.invoice-no-value')?.textContent.trim() || 'Invoice';
-      const companyName = document.querySelector('.company-info div')?.textContent.trim().replace(/[<>:"\/\\|?*]/g, '') || 'Company';
-      const filename = `${companyName} - ${invoiceNo}.pdf`;
+        const { jsPDF } = window.jspdf;
 
-      // Render the invoice to canvas
-      const canvas = await html2canvas(invoiceElement, {
-        scale: 2,
-        useCORS: true,
-        windowWidth: document.body.scrollWidth,
-        windowHeight: document.body.scrollHeight
-      });
+        const invoiceNo =
+          document.querySelector(".invoice-no-value")?.textContent.trim() ||
+          "Invoice";
+        const companyName =
+          document
+            .querySelector(".company-info div")
+            ?.textContent.trim()
+            .replace(/[<>:"\/\\|?*]/g, "") || "Company";
+        const filename = `${companyName} - ${invoiceNo}.pdf`;
 
-      const imgData = canvas.toDataURL('image/jpeg', 1.0);
-      const imgProps = canvas; // for width & height
-      const pdf = new jsPDF({
-        orientation: 'portrait',
-        unit: 'px',
-        format: [canvas.width, canvas.height]
-      });
+        // Render the invoice to canvas
+        const canvas = await html2canvas(invoiceElement, {
+          scale: 2,
+          useCORS: true,
+          windowWidth: document.body.scrollWidth,
+          windowHeight: document.body.scrollHeight,
+        });
 
-      pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-      pdf.save(filename);
-    }
+        const imgData = canvas.toDataURL("image/jpeg", 1.0);
+        const imgProps = canvas; // for width & height
+        const pdf = new jsPDF({
+          orientation: "portrait",
+          unit: "px",
+          format: [canvas.width, canvas.height],
+        });
 
-
-
-    // Optional: Add keyboard shortcut (Ctrl+P) to print
-    document.addEventListener('keydown', function (event) {
-      if (event.ctrlKey && event.key === 'p') {
-        event.preventDefault();
-        printInvoice();
+        pdf.addImage(imgData, "JPEG", 0, 0, canvas.width, canvas.height);
+        pdf.save(filename);
       }
-    });
 
-    // // Optional: Auto-populate current date when page loads
-    // document.addEventListener('DOMContentLoaded', function () {
-    //   const dateField = document.querySelector('.date-value');
-    //   if (dateField && !dateField.textContent.trim()) {
-    //     const today = new Date();
-    //     const formattedDate = today.toLocaleDateString('en-US', {
-    //       year: 'numeric',
-    //       month: '2-digit',
-    //       day: '2-digit'
-    //     });
-    //     dateField.textContent = formattedDate;
-    //   }
-    // });
-  </script>
-</body>
+      // Optional: Add keyboard shortcut (Ctrl+P) to print
+      document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey && event.key === "p") {
+          event.preventDefault();
+          printInvoice();
+        }
+      });
 
+      // // Optional: Auto-populate current date when page loads
+      // document.addEventListener('DOMContentLoaded', function () {
+      //   const dateField = document.querySelector('.date-value');
+      //   if (dateField && !dateField.textContent.trim()) {
+      //     const today = new Date();
+      //     const formattedDate = today.toLocaleDateString('en-US', {
+      //       year: 'numeric',
+      //       month: '2-digit',
+      //       day: '2-digit'
+      //     });
+      //     dateField.textContent = formattedDate;
+      //   }
+      // });
+    </script>
+  </body>
 </html>

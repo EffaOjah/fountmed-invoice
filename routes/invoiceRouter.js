@@ -28,11 +28,14 @@ invoiceRouter.route('/create',)
             // Get the patients
             const patients = await query('SELECT * FROM patients ORDER BY patient_id DESC');
 
+            // Get the doctors
+            const doctors = await query('SELECT * FROM doctors ORDER BY name ASC');
+
             // Get the services
             const services = await query('SELECT * FROM services WHERE bank_details = ? ORDER BY service_id ASC', [bank]);
             console.log(services);
 
-            return res.render(path.join(__dirname, '../views/create-invoice'), { patients, services, bankDetails });
+            return res.render(path.join(__dirname, '../views/create-invoice'), { patients, services, bankDetails, doctors });
         } catch (error) {
             console.log('Error rendering the create invoice page:', error);
             res.status(500).json({ error: 'Error renndering create page' });
@@ -40,8 +43,7 @@ invoiceRouter.route('/create',)
     })
     .post(async (req, res) => {
         try {
-            const { doctor, patientId, dueDate, services, totalAmount, bank } = req.body;
-            console.log(req.body);
+            const { doctor, patientId, dueDate, deposit, balance, discountAmount, discount, services, totalAmount, bank } = req.body;
 
             // Make sure that all details are provided
             if (!doctor || !patientId || !dueDate || !services || !bank) {
@@ -70,7 +72,7 @@ invoiceRouter.route('/create',)
             await query('BEGIN');
 
             // Insert into the invoices table
-            const newInvoice = await query('INSERT INTO invoices (patient_id, doctor, due_date, bank_details, total_amount) VALUES (?, ?, ?, ?, ?)', [patientId, doctor, dueDate, bank, totalAmount]);
+            const newInvoice = await query('INSERT INTO invoices (patient_id, doctor, due_date, deposit, balance, discount_amount, discount, bank_details, total_amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', [patientId, doctor, dueDate, deposit, balance, discountAmount, discount, bank, totalAmount]);
 
             // Insert into the invoice_services table
             for (let i = 0; i < services.length; i++) {
@@ -136,8 +138,19 @@ invoiceRouter.get('/invoice', (req, res) => {
 // Route to get invoice history 
 invoiceRouter.get('/history', async (req, res) => {
     try {
+        const bankId = req.query.bank;
+        let queryStr = 'SELECT * FROM invoices';
+        let queryParams = [];
+
+        if (bankId) {
+            queryStr += ' WHERE bank_details = ?';
+            queryParams.push(bankId);
+        }
+
+        queryStr += ' ORDER BY issue_date DESC';
+
         // Get all the invoices
-        const invoices = await query('SELECT * FROM invoices');
+        const invoices = await query(queryStr, queryParams);
         console.log(invoices);
 
         res.render('invoice_history', { invoices });
